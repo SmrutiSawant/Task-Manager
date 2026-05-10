@@ -1,7 +1,5 @@
 # Quick Start Guide
 
-Get the Task Manager application up and running in 5 minutes!
-
 ## Prerequisites Checklist
 
 - [ ] Node.js (v14+) installed → `node --version`

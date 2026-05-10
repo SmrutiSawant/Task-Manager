@@ -98,6 +98,11 @@ class Task {
       paramCount++;
     }
 
+    if (taskData.due_date !== undefined) {
+  fields.push(`due_date = $${paramCount}`);
+  values.push(taskData.due_date);
+}
+
     if (fields.length === 0) {
       throw new Error('No fields to update');
     }
@@ -163,5 +168,7 @@ class Task {
     return result.rows[0];
   }
 }
+
+
 
 module.exports = Task;

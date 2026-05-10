@@ -4,13 +4,10 @@ const router = express.Router();
 const taskController = require('../controllers/taskController');
 const { authMiddleware } = require('../middleware/auth');
 const handleValidationErrors = require('../middleware/validator');
+const { requireAuth } = require('../middleware/auth');
 
 
-const auth = require('../middleware/auth');
-
-router.use(auth); // protect all task routes
-
-// Apply auth middleware to all task routes (makes it optional)
+router.use(requireAuth);
 router.use(authMiddleware);
 
 /**

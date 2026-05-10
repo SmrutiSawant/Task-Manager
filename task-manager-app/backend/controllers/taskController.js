@@ -11,9 +11,16 @@ const getAllTasks = async (req, res) => {
 };
 
 // ONLY filter by user if req.user exists
-if (req.user) {
-  filters.user_id = req.user.id;
-};
+// if (req.user) {
+//   filters.user_id = req.user.id;
+// };
+
+// Either require auth on task routes (recommended):
+// router.use(requireAuth); // in taskRoutes.js
+
+// Or always scope to user, reject if unauthenticated:
+if (!req.user) return res.status(401).json({ success: false, message: 'Unauthorized' });
+filters.user_id = req.user.id;
 
     const tasks = await Task.getAll(filters);
 
